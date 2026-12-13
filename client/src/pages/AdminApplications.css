@@ -1,0 +1,134 @@
+.admin-applications-page {
+    width: 100%;
+}
+
+.admin-applications-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-applications-header h1 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 26px;
+}
+
+.admin-applications-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.admin-application-count {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: #ffffff;
+    color: #6366f1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-applications-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-applications-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.admin-applications-table th {
+    padding: 15px 12px;
+    background: #f8fafc;
+    color: #64748b;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-applications-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 13px;
+}
+
+.admin-applications-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.admin-applications-table td strong {
+    color: #1e293b;
+}
+
+.admin-applications-table td small {
+    display: inline-block;
+    margin-top: 5px;
+    color: #94a3b8;
+}
+
+.admin-applications-table select {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    outline: none;
+    cursor: pointer;
+}
+
+.admin-applications-table select:focus {
+    border-color: #6366f1;
+}
+
+.admin-application-update {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #6366f1;
+    color: #ffffff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.admin-application-update:hover {
+    background: #4f46e5;
+}
+
+.admin-application-update:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .admin-applications-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-applications-header h1 {
+        font-size: 22px;
+    }
+
+    .admin-applications-table-container {
+        padding: 12px;
+    }
+}

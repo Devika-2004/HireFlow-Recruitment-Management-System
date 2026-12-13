@@ -1,0 +1,57 @@
+.recent-activity-page {
+  padding: 30px;
+  width: 100%;
+}
+
+.recent-activity-page h1 {
+  color: #20213a;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.recent-activity-page > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.activity-list {
+  background: white;
+  border-radius: 12px;
+  padding: 10px 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 5px;
+  border-bottom: 1px solid #eee;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #eeecff;
+  color: #6554b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.activity-details h4 {
+  font-size: 15px;
+  color: #333;
+  margin: 0 0 6px;
+}
+
+.activity-details span {
+  font-size: 12px;
+  color: #888;
+}

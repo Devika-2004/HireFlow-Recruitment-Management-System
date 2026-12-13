@@ -1,0 +1,117 @@
+/* Admin Jobs Page */
+
+.admin-jobs-container {
+  padding: 25px;
+  min-height: 100vh;
+  background: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+.admin-jobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.admin-jobs-header h2 {
+  color: #1e293b;
+  font-size: 26px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.admin-jobs-header p {
+  color: #64748b;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.admin-jobs-search {
+  width: 100%;
+  max-width: 350px;
+  padding: 12px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+}
+
+.admin-jobs-search:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.admin-jobs-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.admin-jobs-table th {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 15px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-jobs-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 14px;
+}
+
+.admin-jobs-table tr:hover {
+  background: #f8fafc;
+}
+
+.admin-job-delete-btn {
+  padding: 8px 13px;
+  border: none;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-job-delete-btn:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+.admin-jobs-empty {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .admin-jobs-container {
+    padding: 15px;
+  }
+
+  .admin-jobs-header h2 {
+    font-size: 22px;
+  }
+
+  .admin-jobs-search {
+    max-width: 100%;
+  }
+}

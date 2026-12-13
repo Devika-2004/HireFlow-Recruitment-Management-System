@@ -1,0 +1,163 @@
+.my-applications-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #f7f8fc;
+  font-family: Arial, sans-serif;
+}
+
+.applications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.applications-header h1 {
+  font-size: 28px;
+  color: #20243a;
+  margin-bottom: 8px;
+}
+
+.applications-header p {
+  color: #777;
+}
+
+.back-dashboard-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #6c5ce7;
+  color: white;
+  cursor: pointer;
+}
+
+.applications-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  background: white;
+  border-radius: 12px;
+  width: fit-content;
+  min-width: 230px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.summary-icon,
+.application-job-icon {
+  display: grid;
+  place-items: center;
+  background: #eeeaff;
+  color: #6c5ce7;
+  border-radius: 10px;
+  width: 52px;
+  height: 52px;
+}
+
+.applications-summary h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.applications-summary p {
+  margin: 5px 0 0;
+  color: #777;
+}
+
+.applications-list {
+  margin-top: 35px;
+}
+
+.applications-list > h2 {
+  color: #20243a;
+  margin-bottom: 20px;
+}
+
+.application-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  padding: 22px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.application-details {
+  flex: 1;
+}
+
+.application-details h3 {
+  margin: 0 0 7px;
+  color: #252943;
+}
+
+.application-details p {
+  margin: 0 0 10px;
+  color: #777;
+}
+
+.application-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #888;
+}
+
+.application-status {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff4d6;
+  color: #a66a00;
+}
+
+.application-status.shortlisted {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.application-status.rejected {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.application-status.pending {
+  background: #fff4d6;
+  color: #a66a00;
+}
+
+.empty-applications {
+  text-align: center;
+  padding: 50px 20px;
+  background: white;
+  border-radius: 12px;
+  color: #777;
+}
+
+.empty-applications button {
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .applications-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .application-card {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,150 @@
+.users-management {
+    padding: 30px;
+    background: #f8fafc;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.users-management h1 {
+    font-size: 28px;
+    color: #1e293b;
+    margin-bottom: 25px;
+}
+
+/* Search and Filter */
+.users-management > div {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.users-management input,
+.users-management select {
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.users-management input {
+    width: 300px;
+}
+
+.users-management input:focus,
+.users-management select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* Users Table */
+.users-management table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.users-management th {
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 15px;
+    text-align: left;
+}
+
+.users-management td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.users-management tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Action Buttons */
+.users-management button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #6366f1;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.users-management button:hover {
+    background: #4f46e5;
+}
+
+.users-management button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .users-management {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .users-management > div {
+        flex-direction: column;
+    }
+
+    .users-management input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .users-management table {
+        min-width: 650px;
+    }
+}
+/* User Details Popup */
+.user-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.user-modal {
+    background: white;
+    width: 400px;
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.user-modal h2 {
+    color: #3730a3;
+    margin-bottom: 25px;
+}
+
+.user-modal p {
+    color: #334155;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.user-modal button {
+    margin-top: 20px;
+    padding: 10px 22px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}

@@ -1,0 +1,201 @@
+.recruiter-applications {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f7fc;
+  color: #25213b;
+  font-family: Arial, sans-serif;
+}
+
+.ra-sidebar {
+  width: 245px;
+  background: #211b3c;
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.ra-sidebar h2 {
+  font-size: 27px;
+  margin: 0 0 45px 10px;
+}
+
+.ra-sidebar h2 span {
+  color: #a995ff;
+}
+
+.ra-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ra-sidebar nav button,
+.ra-logout {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #d5d0e8;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ra-sidebar nav button:hover,
+.ra-sidebar nav button.active {
+  background: #493b78;
+  color: white;
+}
+
+.ra-logout {
+  margin-top: auto;
+}
+
+.ra-main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px 45px;
+}
+
+.ra-header {
+  margin-bottom: 30px;
+}
+
+.ra-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #7255d9;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.ra-header h2 {
+  font-size: 29px;
+  margin: 0 0 8px;
+}
+
+.ra-header p {
+  color: #858198;
+  margin: 0;
+}
+
+.ra-summary {
+  background: white;
+  padding: 24px;
+  border-radius: 15px;
+  width: 220px;
+  box-shadow: 0 4px 20px rgba(35, 25, 70, 0.05);
+  margin-bottom: 28px;
+}
+
+.ra-summary h3 {
+  font-size: 14px;
+  color: #858198;
+  margin: 0 0 12px;
+}
+
+.ra-summary h1 {
+  font-size: 34px;
+  margin: 0;
+  color: #7052d5;
+}
+
+.ra-table-wrapper {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  overflow-x: auto;
+  box-shadow: 0 4px 20px rgba(35, 25, 70, 0.05);
+}
+
+.ra-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.ra-table th,
+.ra-table td {
+  padding: 17px 14px;
+  text-align: left;
+  border-bottom: 1px solid #eeeaf5;
+  font-size: 14px;
+}
+
+.ra-table th {
+  color: #858198;
+  font-weight: 600;
+  background: #faf9fd;
+}
+
+.ra-table td {
+  color: #39344e;
+}
+
+.ra-table select {
+  padding: 8px 10px;
+  border: 1px solid #ded8ee;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  cursor: pointer;
+}
+
+.ra-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  background: #f0edfa;
+  color: #7052d5;
+}
+
+.ra-status.shortlisted {
+  background: #e5f8ee;
+  color: #159653;
+}
+
+.ra-status.rejected {
+  background: #ffe9e9;
+  color: #d74747;
+}
+
+.ra-message {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  color: #858198;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .recruiter-applications {
+    flex-direction: column;
+  }
+
+  .ra-sidebar {
+    width: auto;
+    min-height: auto;
+  }
+
+  .ra-sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .ra-logout {
+    margin-top: 15px;
+  }
+
+  .ra-main {
+    padding: 25px 18px;
+  }
+}

@@ -1,0 +1,260 @@
+.interviewer-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f7fc;
+  color: #20203a;
+}
+
+.interviewer-sidebar {
+  width: 238px;
+  background: #211b3d;
+  color: white;
+  padding: 24px 13px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.interviewer-logo {
+  font-size: 25px;
+  margin: 0 10px 55px;
+  color: #fff;
+}
+
+.interviewer-logo span {
+  color: #a58bff;
+}
+
+.interviewer-menu,
+.interviewer-logout {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.interviewer-menu.active {
+  background: #504079;
+}
+
+.interviewer-menu:hover,
+.interviewer-logout:hover {
+  background: #40345f;
+}
+
+.interviewer-logout {
+  margin-top: auto;
+}
+
+.interviewer-main {
+  flex: 1;
+  padding: 30px 45px;
+  min-width: 0;
+}
+
+.interviewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.interviewer-header h1 {
+  font-size: 27px;
+  margin: 0 0 7px;
+  color: #17152a;
+}
+
+.interviewer-header p {
+  color: #85849c;
+  margin: 0;
+}
+
+.interviewer-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 220px));
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.interviewer-stat-card {
+  background: white;
+  padding: 22px 25px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(30, 20, 70, 0.04);
+}
+
+.interviewer-stat-card p {
+  color: #85849c;
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.interviewer-stat-card h2 {
+  color: #7654e8;
+  font-size: 30px;
+  margin: 0;
+}
+
+.interviewer-section h2 {
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+.interviewer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.interview-card {
+  background: white;
+  padding: 24px;
+  border-radius: 17px;
+  box-shadow: 0 5px 25px rgba(30, 20, 70, 0.05);
+}
+
+.interview-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.interview-status {
+  padding: 8px 14px;
+  border-radius: 25px;
+  font-size: 12px;
+  background: #eee9ff;
+  color: #7654e8;
+}
+
+.interview-status.completed {
+  background: #e5f8ed;
+  color: #209653;
+}
+
+.interview-status.cancelled {
+  background: #ffe8e8;
+  color: #d44b4b;
+}
+
+.interview-card h3 {
+  margin: 0 0 9px;
+  font-size: 19px;
+}
+
+.interview-job {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #85849c;
+  margin-bottom: 20px;
+}
+
+.interview-details {
+  border-top: 1px solid #eeeaf5;
+  border-bottom: 1px solid #eeeaf5;
+  padding: 14px 0;
+  margin-bottom: 15px;
+}
+
+.interview-details p {
+  font-size: 14px;
+  margin: 7px 0;
+}
+
+.interview-meeting-link {
+  display: inline-block;
+  color: #7654e8;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 15px;
+}
+
+.feedback-form {
+  border-top: 1px solid #eeeaf5;
+  padding-top: 18px;
+  margin-top: 10px;
+}
+
+.feedback-form h4 {
+  margin: 0 0 15px;
+}
+
+.feedback-form label {
+  display: block;
+  font-size: 13px;
+  margin: 12px 0 7px;
+  color: #55536c;
+}
+
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #e5e1ef;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.feedback-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.feedback-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #7654e8;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.feedback-form button:hover {
+  background: #6240d2;
+}
+
+.submitted-feedback {
+  background: #f5f1ff;
+  padding: 14px;
+  border-radius: 10px;
+  color: #55536c;
+  font-size: 14px;
+}
+
+.interviewer-empty {
+  background: white;
+  padding: 35px;
+  border-radius: 14px;
+  color: #85849c;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .interviewer-sidebar {
+    width: 190px;
+  }
+
+  .interviewer-main {
+    padding: 25px 18px;
+  }
+
+  .interviewer-stats {
+    grid-template-columns: 1fr;
+  }
+}

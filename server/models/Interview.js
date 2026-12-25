@@ -44,15 +44,74 @@ const interviewSchema = new mongoose.Schema(
             default: "Scheduled"
         },
 
+               // Overall Feedback
         feedback: {
-            type: String
+            type: String,
+            trim: true
         },
 
+        // Overall Rating
         rating: {
             type: Number,
             min: 1,
             max: 5
-        }
+        },
+
+        // Individual Skill Ratings
+        ratings: {
+            technicalKnowledge: {
+                type: Number,
+                min: 1,
+                max: 5
+            },
+            problemSolving: {
+                type: Number,
+                min: 1,
+                max: 5
+            },
+            communication: {
+                type: Number,
+                min: 1,
+                max: 5
+            },
+            roleFit: {
+                type: Number,
+                min: 1,
+                max: 5
+            }
+        },
+
+        // Interview Recommendation
+        recommendation: {
+            type: String,
+            enum: ["Proceed", "Hold", "Reject"]
+        },
+
+        // Feedback History
+        feedbackHistory: [
+            {
+                feedback: String,
+                rating: Number,
+                ratings: {
+                    technicalKnowledge: Number,
+                    problemSolving: Number,
+                    communication: Number,
+                    roleFit: Number
+                },
+                recommendation: {
+                    type: String,
+                    enum: ["Proceed", "Hold", "Reject"]
+                },
+                submittedAt: {
+                    type: Date,
+                    default: Date.now
+                },
+                submittedBy: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: "User"
+                }
+            }
+        ]
     },
     {
         timestamps: true

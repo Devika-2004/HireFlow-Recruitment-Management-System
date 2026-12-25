@@ -2,39 +2,48 @@ const User = require("../models/User");
 const Job = require("../models/Job");
 const Application = require("../models/Application");
 const Interview = require("../models/Interview");
-
+const Assessment = require("../models/Assessment");
 // Get Admin Dashboard Statistics
 const getAdminStats = async (req, res) => {
     try {
         const [
-            totalUsers,
-            totalCandidates,
-            totalRecruiters,
-            totalInterviewers,
-            totalJobs,
-            totalApplications,
-            totalInterviews
-        ] = await Promise.all([
-            User.countDocuments(),
-            User.countDocuments({ role: "candidate" }),
-            User.countDocuments({ role: "recruiter" }),
-            User.countDocuments({ role: "interviewer" }),
-            Job.countDocuments(),
-            Application.countDocuments(),
-            Interview.countDocuments()
-        ]);
+    totalUsers,
+    totalCandidates,
+    totalRecruiters,
+    totalInterviewers,
+    totalJobs,
+    totalApplications,
+    totalInterviews,
+    totalAssessments,
+    passedAssessments,
+    failedAssessments
+] = await Promise.all([
+    User.countDocuments(),
+    User.countDocuments({ role: "candidate" }),
+    User.countDocuments({ role: "recruiter" }),
+    User.countDocuments({ role: "interviewer" }),
+    Job.countDocuments(),
+    Application.countDocuments(),
+    Interview.countDocuments(),
+    Assessment.countDocuments(),
+    Assessment.countDocuments({ "attempts.result": "Pass" }),
+    Assessment.countDocuments({ "attempts.result": "Fail" })
+]);
 
         return res.status(200).json({
             success: true,
             stats: {
-                totalUsers,
-                totalCandidates,
-                totalRecruiters,
-                totalInterviewers,
-                totalJobs,
-                totalApplications,
-                totalInterviews
-            }
+    totalUsers,
+    totalCandidates,
+    totalRecruiters,
+    totalInterviewers,
+    totalJobs,
+    totalApplications,
+    totalInterviews,
+    totalAssessments,
+    passedAssessments,
+    failedAssessments
+}
         });
 
     } catch (error) {

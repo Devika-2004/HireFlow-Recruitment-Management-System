@@ -1,0 +1,252 @@
+.candidate-onboarding-welcome {
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #312e81;
+}
+
+.candidate-onboarding-welcome h1 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.candidate-onboarding-welcome p {
+  color: #555;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.candidate-onboarding-section {
+  margin-top: 30px;
+}
+
+.candidate-onboarding-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.candidate-onboarding-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.candidate-onboarding-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.candidate-onboarding-card-header h3 {
+  margin: 0 0 7px;
+  color: #1f2937;
+  font-size: 20px;
+}
+
+.candidate-onboarding-card-header p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.onboarding-status,
+.document-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.onboarding-status.not-started,
+.document-status.pending {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.onboarding-status.in-progress,
+.document-status.submitted {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.onboarding-status.completed,
+.document-status.verified {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.document-status.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.candidate-onboarding-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 18px 0;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.candidate-onboarding-info > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.candidate-document-list {
+  margin-top: 20px;
+}
+
+.candidate-document-list h4 {
+  font-size: 17px;
+  color: #1f2937;
+  margin-bottom: 15px;
+}
+
+.candidate-document-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 13px;
+  background: #fafafa;
+}
+
+.candidate-document-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.candidate-document-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.submitted-document-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: #4f46e5;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.submitted-document-link:hover {
+  text-decoration: underline;
+}
+
+.candidate-document-submit {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.candidate-document-submit input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.candidate-document-submit input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.candidate-document-submit button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.candidate-document-submit button:hover {
+  background: #4338ca;
+}
+
+.candidate-document-submit button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.document-rejected-message {
+  color: #b91c1c;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.document-verified-message {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #15803d;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .candidate-onboarding-welcome {
+    padding: 22px;
+  }
+
+  .candidate-onboarding-welcome h1 {
+    font-size: 22px;
+  }
+
+  .candidate-onboarding-card {
+    padding: 18px;
+  }
+
+  .candidate-document-submit {
+    flex-direction: column;
+  }
+
+  .candidate-document-submit button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .candidate-onboarding-welcome > svg {
+    display: none;
+  }
+
+  .candidate-onboarding-card-header {
+    flex-direction: column;
+  }
+
+  .candidate-document-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

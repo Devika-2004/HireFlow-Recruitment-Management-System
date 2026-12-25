@@ -9,6 +9,14 @@ const {
 const { protect, authorize } = require("../middleware/authMiddleware");
 
 const router = express.Router();
+const uploadResumeMiddleware = require("../middleware/uploadMiddleware");
+
+const {
+    uploadResume,
+    viewResume,
+    downloadResume,
+    deleteResume
+} = require("../controllers/resumeController");
 
 // Register
 router.post("/register", register);
@@ -63,6 +71,37 @@ router.get("/interviewers", protect, authorize("recruiter"), async (req, res) =>
         });
     }
 });
+// Upload or Replace Resume
+router.post(
+    "/resume",
+    protect,
+    authorize("candidate"),
+    uploadResumeMiddleware,
+    uploadResume
+);
+
+// Delete Resume
+router.delete(
+    "/resume",
+    protect,
+    authorize("candidate"),
+    deleteResume
+);
+// View Candidate Resume
+router.get(
+    "/resume/view",
+    protect,
+    authorize("candidate"),
+    viewResume
+);
+
+// Download Candidate Resume
+router.get(
+    "/resume/download",
+    protect,
+    authorize("candidate"),
+    downloadResume
+);
 // Update User Profile
 router.put("/profile", protect, updateProfile);
 

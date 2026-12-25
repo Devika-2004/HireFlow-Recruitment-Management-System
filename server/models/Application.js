@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const applicationSchema = new mongoose.Schema(
@@ -23,7 +24,25 @@ const applicationSchema = new mongoose.Schema(
             type: String,
             enum: ["Applied", "Shortlisted", "Rejected", "Hired"],
             default: "Applied"
-        }
+        },
+
+        statusHistory: [
+            {
+                status: {
+                    type: String,
+                    enum: ["Applied", "Shortlisted", "Rejected", "Hired"],
+                    required: true
+                },
+                changedBy: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: "User"
+                },
+                changedAt: {
+                    type: Date,
+                    default: Date.now
+                }
+            }
+        ]
     },
     {
         timestamps: true

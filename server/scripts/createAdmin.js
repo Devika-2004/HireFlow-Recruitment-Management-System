@@ -22,7 +22,13 @@ const createAdmin = async () => {
             return;
         }
 
-        const hashedPassword = await bcrypt.hash("Admin123", 12);
+        const adminPassword = process.env.ADMIN_PASSWORD;
+
+if (!adminPassword) {
+    throw new Error("ADMIN_PASSWORD is not configured");
+}
+
+const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
         await User.create({
             name: "HireFlow Admin",

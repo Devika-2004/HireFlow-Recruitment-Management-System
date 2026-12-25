@@ -3,6 +3,7 @@ const express = require("express");
 const {
     createJob,
     getJobs,
+    getMyJobs,
     updateJob,
     deleteJob
 } = require("../controllers/jobController");
@@ -11,10 +12,18 @@ const { protect, authorize } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
+// Get jobs posted by logged-in recruiter
+router.get(
+    "/my-jobs",
+    protect,
+    authorize("recruiter"),
+    getMyJobs
+);
+
 // Get all available jobs
 router.get("/", getJobs);
 
-// Create job (Admin and Recruiter only)
+// Create job
 router.post(
     "/",
     protect,
@@ -22,7 +31,7 @@ router.post(
     createJob
 );
 
-// Update job (Admin and Recruiter only)
+// Update job
 router.put(
     "/:id",
     protect,
@@ -30,7 +39,7 @@ router.put(
     updateJob
 );
 
-// Delete job (Admin and Recruiter only)
+// Delete job
 router.delete(
     "/:id",
     protect,

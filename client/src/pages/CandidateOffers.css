@@ -1,0 +1,162 @@
+.candidate-offer-welcome {
+  background: linear-gradient(135deg, #5b4bdb, #8875f5);
+  color: white;
+  padding: 30px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.candidate-offer-welcome h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.candidate-offer-welcome p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.candidate-offers-section {
+  margin-top: 30px;
+}
+
+.candidate-offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.candidate-offer-card {
+  background: #fff;
+  border: 1px solid #e8e8f0;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.candidate-offer-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.candidate-offer-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.candidate-offer-details h3 {
+  font-size: 19px;
+  color: #25243a;
+  margin-bottom: 6px;
+}
+
+.candidate-offer-details > p {
+  color: #77768a;
+  margin-bottom: 16px;
+}
+
+.candidate-offer-details > div:not(.candidate-offer-notes) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #55546a;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.candidate-offer-notes {
+  background: #f7f6ff;
+  border-left: 3px solid #7564df;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 16px;
+  color: #55546a;
+  font-size: 14px;
+}
+
+.candidate-offer-notes p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.offer-letter-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6554d9;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.offer-letter-link:hover {
+  text-decoration: underline;
+}
+
+.candidate-response-date {
+  color: #77768a;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.candidate-offer-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.candidate-offer-actions button {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.accept-offer-btn {
+  background: #16a36a;
+  color: white;
+}
+
+.reject-offer-btn {
+  background: #fff0f0;
+  color: #d64545;
+  border: 1px solid #ffd5d5 !important;
+}
+
+.candidate-offer-actions button:hover {
+  opacity: 0.85;
+}
+
+.candidate-offer-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .candidate-offer-welcome {
+    padding: 22px;
+  }
+
+  .candidate-offer-welcome h1 {
+    font-size: 21px;
+  }
+
+  .candidate-offer-welcome svg {
+    width: 50px;
+  }
+
+  .candidate-offer-actions {
+    flex-direction: column;
+  }
+}

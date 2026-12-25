@@ -21,7 +21,11 @@ const updateAdminPassword = async () => {
             return;
         }
 
-        const newPassword = "Admin123";
+       const newPassword = process.env.ADMIN_PASSWORD;
+
+if (!newPassword) {
+    throw new Error("ADMIN_PASSWORD is not configured");
+}
 
         admin.password = await bcrypt.hash(newPassword, 12);
         await admin.save();

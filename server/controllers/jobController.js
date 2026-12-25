@@ -196,6 +196,32 @@ const deleteJob = async (req, res) => {
         });
     }
 };
+// @desc Get jobs posted by logged-in recruiter
+// @route GET /api/jobs/my-jobs
+// @access Recruiter
+const getMyJobs = async (req, res) => {
+    try {
+        const jobs = await Job.find({
+            postedBy: req.user.id
+        })
+        .populate("postedBy", "name email")
+        .sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: jobs.length,
+            jobs
+        });
+
+    } catch (error) {
+        console.error("Get My Jobs Error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch your jobs"
+        });
+    }
+};
 
 
-module.exports = { createJob, getJobs, updateJob, deleteJob };
+module.exports = { createJob, getJobs, updateJob, deleteJob, getMyJobs };

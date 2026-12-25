@@ -7,7 +7,8 @@ const {
     getMyInterviews,
     submitFeedback,
     updateInterview,
-    cancelInterview
+    cancelInterview,
+    getCandidateInterviews
 } = require("../controllers/interviewController");
 
 const { protect, authorize } = require("../middleware/authMiddleware");
@@ -34,6 +35,13 @@ router.get(
     protect,
     authorize("interviewer"),
     getMyInterviews
+);
+// Get Candidate Interviews
+router.get(
+    "/candidate-interviews",
+    protect,
+    authorize("candidate"),
+    getCandidateInterviews
 );
 // Update Interview
 router.put(

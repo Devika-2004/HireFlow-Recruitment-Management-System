@@ -314,7 +314,9 @@ const handleCancelInterview = async (id) => {
             >
               <option value="">Select Application</option>
 
-              {applications.map((app) => (
+              {applications
+  .filter((app) => app.status === "Shortlisted")
+  .map((app) => (
                 <option key={app._id} value={app._id}>
                   {app.candidate?.name} - {app.job?.title}
                 </option>
@@ -374,14 +376,19 @@ const handleCancelInterview = async (id) => {
   <option value="Online">Online</option>
   <option value="Offline">Offline</option>
 </select>
-            <label>Meeting Link</label>
-            <input
-              type="url"
-              name="meetingLink"
-              placeholder="https://meet.google.com/..."
-              value={formData.meetingLink}
-              onChange={handleChange}
-            />
+           {formData.interviewType === "Online" && (
+  <>
+    <label>Meeting Link</label>
+    <input
+      type="url"
+      name="meetingLink"
+      placeholder="https://meet.google.com/..."
+      value={formData.meetingLink}
+      onChange={handleChange}
+      required
+    />
+  </>
+)}
 
             <div className="ri-form-actions">
               <button type="submit">Schedule Interview</button>

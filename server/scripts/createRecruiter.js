@@ -17,7 +17,13 @@ await mongoose.connect(process.env.MONGO_URI);
         return;
     }
 
-    const hashedPassword = await bcrypt.hash("RecruiterPass123", 12);
+    const recruiterPassword = process.env.RECRUITER_PASSWORD;
+
+if (!recruiterPassword) {
+    throw new Error("RECRUITER_PASSWORD is not configured");
+}
+
+const hashedPassword = await bcrypt.hash(recruiterPassword, 12);
 
     await User.create({
         name: "Test Recruiter",
@@ -28,7 +34,6 @@ await mongoose.connect(process.env.MONGO_URI);
 
     console.log("Recruiter account created successfully.");
     console.log("Email:", email);
-    console.log("Password: RecruiterPass123");
 } catch (error) {
     console.error("Error:", error.message);
 } finally {

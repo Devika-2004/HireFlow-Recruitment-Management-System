@@ -1,0 +1,77 @@
+.candidate-interviews-page {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+.candidate-interviews-page h2 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.candidate-interviews-page > p {
+    text-align: center;
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.interviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.interview-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.interview-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card-content h5 {
+    color: #2563eb;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.card-content p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 14px;
+}
+
+.card-content p strong {
+    color: #222;
+}
+
+.card-content .btn-primary {
+    display: inline-block;
+    margin-top: 10px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 20px;
+}
+
+@media (max-width: 768px) {
+    .interviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .candidate-interviews-page {
+        padding: 15px;
+    }
+}

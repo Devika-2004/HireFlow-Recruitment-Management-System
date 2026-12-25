@@ -1,6 +1,7 @@
 const Interview = require("../models/Interview");
 const Application = require("../models/Application");
 const User = require("../models/User");
+const createNotification = require("../utils/notificationHelper");
 
 // Schedule Interview
 const scheduleInterview = async (req, res) => {
@@ -13,55 +14,56 @@ const scheduleInterview = async (req, res) => {
             interviewType,
             duration,
             meetingLink
-            
         } = req.body;
+
         // Validate required fields
-if (
-    !applicationId ||
-    !interviewerId ||
-    !scheduledDate ||
-    !scheduledTime ||
-    !interviewType ||
-    !duration
-) {
-    return res.status(400).json({
-        success: false,
-        message: "Please provide all required interview details"
-    });
-}
+        if (
+            !applicationId ||
+            !interviewerId ||
+            !scheduledDate ||
+            !scheduledTime ||
+            !interviewType ||
+            !duration
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all required interview details"
+            });
+        }
 
-// Validate interview type
-if (!["Online", "Offline"].includes(interviewType)) {
-    return res.status(400).json({
-        success: false,
-        message: "Interview type must be Online or Offline"
-    });
-}
+        // Validate interview type
+        if (!["Online", "Offline"].includes(interviewType)) {
+            return res.status(400).json({
+                success: false,
+                message: "Interview type must be Online or Offline"
+            });
+        }
 
-// Validate interview date
-const interviewDate = new Date(scheduledDate);
+        // Validate interview date
+        const interviewDate = new Date(scheduledDate);
 
-if (isNaN(interviewDate.getTime()) || interviewDate <= new Date()) {
-    return res.status(400).json({
-        success: false,
-        message: "Interview date must be a valid future date"
-    });
-}
+        if (isNaN(interviewDate.getTime()) || interviewDate <= new Date()) {
+            return res.status(400).json({
+                success: false,
+                message: "Interview date must be a valid future date"
+            });
+        }
 
-// Validate meeting link for online interview
-if (interviewType === "Online" && !meetingLink) {
-    return res.status(400).json({
-        success: false,
-        message: "Meeting link is required for online interviews"
-    });
-}
+        // Validate meeting link for online interview
+        if (interviewType === "Online" && !meetingLink) {
+            return res.status(400).json({
+                success: false,
+                message: "Meeting link is required for online interviews"
+            });
+        }
 
         // Check if application exists
         const application = await Application.findById(applicationId)
-    .populate({
-        path: "job",
-        select: "postedBy"
-    });
+            .populate({
+                path: "job",
+                select: "postedBy title"
+            })
+            .populate("candidate", "name email");
 
         if (!application) {
             return res.status(404).json({
@@ -69,22 +71,17 @@ if (interviewType === "Online" && !meetingLink) {
                 message: "Application not found"
             });
         }
-        console.log(
-    "Job Owner ID:",
-    application.job.postedBy.toString(),
-    "Logged-in Recruiter ID:",
-    req.user.id
-);
-        // Check if recruiter owns the job
-if (
-    req.user.role === "recruiter" &&
-    application.job.postedBy.toString() !== req.user.id.toString()
-) {
-    return res.status(403).json({
-        success: false,
-        message: "You are not authorized to schedule this interview"
-    });
-}
+
+        // Check recruiter ownership
+        if (
+            req.user.role === "recruiter" &&
+            application.job.postedBy.toString() !== req.user.id.toString()
+        ) {
+            return res.status(403).json({
+                success: false,
+                message: "You are not authorized to schedule this interview"
+            });
+        }
 
         // Check application status
         if (application.status !== "Shortlisted") {
@@ -115,6 +112,26 @@ if (
             meetingLink
         });
 
+        // Notify Candidate
+        await createNotification({
+            recipient: application.candidate._id,
+            sender: req.user.id,
+            title: "Interview Scheduled",
+            message: `Your interview for ${application.job.title} has been scheduled on ${scheduledDate} at ${scheduledTime}.`,
+            type: "Interview",
+            relatedId: interview._id
+        });
+
+        // Notify Interviewer
+        await createNotification({
+            recipient: interviewerId,
+            sender: req.user.id,
+            title: "New Interview Assigned",
+            message: `You have been assigned an interview for ${application.job.title} on ${scheduledDate} at ${scheduledTime}.`,
+            type: "Interview",
+            relatedId: interview._id
+        });
+
         return res.status(201).json({
             success: true,
             message: "Interview scheduled successfully",
@@ -131,10 +148,28 @@ if (
     }
 };
 
-// Get All Interviews
+
+// Get All Interviews (Admin and Recruiter)
 const getAllInterviews = async (req, res) => {
     try {
-        const interviews = await Interview.find()
+        let filter = {};
+
+        // Recruiter can see interviews for their own jobs only
+        if (req.user.role === "recruiter") {
+            const recruiterJobs = await Application.find({
+                job: {
+                    $in: await require("../models/Job")
+                        .find({ postedBy: req.user.id })
+                        .distinct("_id")
+                }
+            }).distinct("_id");
+
+            filter = {
+                application: { $in: recruiterJobs }
+            };
+        }
+
+        const interviews = await Interview.find(filter)
             .populate({
                 path: "application",
                 populate: [
@@ -166,6 +201,7 @@ const getAllInterviews = async (req, res) => {
         });
     }
 };
+
 
 // Get My Assigned Interviews
 const getMyInterviews = async (req, res) => {
@@ -203,6 +239,47 @@ const getMyInterviews = async (req, res) => {
         });
     }
 };
+// Get Candidate Interviews
+const getCandidateInterviews = async (req, res) => {
+    try {
+        const applications = await Application.find({
+            candidate: req.user.id
+        }).distinct("_id");
+
+        const interviews = await Interview.find({
+            application: { $in: applications }
+        })
+            .populate({
+                path: "application",
+                populate: [
+                    {
+                        path: "candidate",
+                        select: "name email"
+                    },
+                    {
+                        path: "job",
+                        select: "title department location"
+                    }
+                ]
+            })
+            .populate("interviewer", "name email")
+            .sort({ scheduledDate: 1 });
+
+        return res.status(200).json({
+            success: true,
+            count: interviews.length,
+            interviews
+        });
+
+    } catch (error) {
+        console.error("Get Candidate Interviews Error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch candidate interviews"
+        });
+    }
+};
 
 // Update Interview
 const updateInterview = async (req, res) => {
@@ -218,10 +295,16 @@ const updateInterview = async (req, res) => {
         const interview = await Interview.findById(req.params.id)
             .populate({
                 path: "application",
-                populate: {
-                    path: "job",
-                    select: "postedBy"
-                }
+                populate: [
+                    {
+                        path: "job",
+                        select: "postedBy title"
+                    },
+                    {
+                        path: "candidate",
+                        select: "name email"
+                    }
+                ]
             });
 
         if (!interview) {
@@ -290,6 +373,16 @@ const updateInterview = async (req, res) => {
 
         await interview.save();
 
+        // Notify Candidate about interview update
+        await createNotification({
+            recipient: interview.application.candidate._id,
+            sender: req.user.id,
+            title: "Interview Updated",
+            message: `Your interview for ${interview.application.job.title} has been updated to ${new Date(interview.scheduledDate).toLocaleDateString()} at ${interview.scheduledTime}.`,
+            type: "Interview",
+            relatedId: interview._id
+        });
+
         return res.status(200).json({
             success: true,
             message: "Interview updated successfully",
@@ -313,10 +406,16 @@ const cancelInterview = async (req, res) => {
         const interview = await Interview.findById(req.params.id)
             .populate({
                 path: "application",
-                populate: {
-                    path: "job",
-                    select: "postedBy"
-                }
+                populate: [
+                    {
+                        path: "job",
+                        select: "postedBy title"
+                    },
+                    {
+                        path: "candidate",
+                        select: "name email"
+                    }
+                ]
             });
 
         if (!interview) {
@@ -354,6 +453,16 @@ const cancelInterview = async (req, res) => {
         interview.status = "Cancelled";
         await interview.save();
 
+        // Notify Candidate about interview cancellation
+        await createNotification({
+            recipient: interview.application.candidate._id,
+            sender: req.user.id,
+            title: "Interview Cancelled",
+            message: `Your interview for ${interview.application.job.title} scheduled on ${new Date(interview.scheduledDate).toLocaleDateString()} has been cancelled.`,
+            type: "Interview",
+            relatedId: interview._id
+        });
+
         return res.status(200).json({
             success: true,
             message: "Interview cancelled successfully",
@@ -370,41 +479,128 @@ const cancelInterview = async (req, res) => {
     }
 };
 
+
 // Submit Interview Feedback
 const submitFeedback = async (req, res) => {
     try {
-        const { status, feedback, rating } = req.body;
-        // Validate interview status
-if (status && !["Completed", "Cancelled"].includes(status)) {
-    return res.status(400).json({
-        success: false,
-        message: "Invalid interview status"
+        const {
+            feedback,
+            rating,
+            ratings,
+            recommendation
+        } = req.body;
+
+        const interview = await Interview.findById(req.params.id)
+    .populate({
+        path: "application",
+        populate: {
+            path: "job",
+            select: "postedBy title"
+        }
     });
-}
 
-// Validate rating
-if (rating !== undefined && (rating < 1 || rating > 5)) {
-    return res.status(400).json({
-        success: false,
-        message: "Rating must be between 1 and 5"
-    });
-}
+        if (!interview) {
+            return res.status(404).json({
+                success: false,
+                message: "Interview not found"
+            });
+        }
 
-        const interview = await Interview.findById(req.params.id);
+        if (interview.interviewer.toString() !== req.user.id.toString()) {
+            return res.status(403).json({
+                success: false,
+                message: "You are not authorized to submit feedback"
+            });
+        }
 
-        // Check if the logged-in interviewer is assigned to this interview
-if (interview.interviewer.toString() !== req.user.id.toString()) {
-    return res.status(403).json({
-        success: false,
-        message: "You are not authorized to submit feedback for this interview"
-    });
-}
+        if (interview.status === "Cancelled") {
+            return res.status(400).json({
+                success: false,
+                message: "Cannot submit feedback for cancelled interview"
+            });
+        }
 
-        interview.status = status || interview.status;
-        interview.feedback = feedback;
-        interview.rating = rating;
+        const requiredRatings = [
+            "technicalKnowledge",
+            "problemSolving",
+            "communication",
+            "roleFit"
+        ];
+
+        if (
+            !feedback?.trim() ||
+            !ratings ||
+            !recommendation ||
+            !["Proceed", "Hold", "Reject"].includes(recommendation)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all feedback details"
+            });
+        }
+
+        for (const field of requiredRatings) {
+            const value = Number(ratings[field]);
+
+            if (!Number.isInteger(value) || value < 1 || value > 5) {
+                return res.status(400).json({
+                    success: false,
+                    message: `Valid ${field} rating (1-5) is required`
+                });
+            }
+        }
+
+        const overallRating = Number(rating);
+
+        if (
+            !Number.isInteger(overallRating) ||
+            overallRating < 1 ||
+            overallRating > 5
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Overall rating must be between 1 and 5"
+            });
+        }
+
+        // Save feedback history
+        interview.feedbackHistory.push({
+            feedback: feedback.trim(),
+            rating: overallRating,
+            ratings: {
+                technicalKnowledge: Number(ratings.technicalKnowledge),
+                problemSolving: Number(ratings.problemSolving),
+                communication: Number(ratings.communication),
+                roleFit: Number(ratings.roleFit)
+            },
+            recommendation,
+            submittedBy: req.user.id,
+            submittedAt: new Date()
+        });
+
+        // Save latest feedback
+        interview.feedback = feedback.trim();
+        interview.rating = overallRating;
+        interview.ratings = {
+            technicalKnowledge: Number(ratings.technicalKnowledge),
+            problemSolving: Number(ratings.problemSolving),
+            communication: Number(ratings.communication),
+            roleFit: Number(ratings.roleFit)
+        };
+
+        interview.recommendation = recommendation;
+        interview.status = "Completed";
 
         await interview.save();
+        // Notify Recruiter about interview feedback
+await createNotification({
+    recipient: interview.application.job.postedBy,
+    sender: req.user.id,
+    title: "Interview Feedback Submitted",
+    message: `Interview feedback for ${interview.application.job.title} has been submitted. Recommendation: ${recommendation}.`,
+    type: "Interview",
+    relatedId: interview._id
+});
 
         return res.status(200).json({
             success: true,
@@ -422,10 +618,12 @@ if (interview.interviewer.toString() !== req.user.id.toString()) {
     }
 };
 
+
 module.exports = {
     scheduleInterview,
     getAllInterviews,
     getMyInterviews,
+    getCandidateInterviews,
     submitFeedback,
     updateInterview,
     cancelInterview

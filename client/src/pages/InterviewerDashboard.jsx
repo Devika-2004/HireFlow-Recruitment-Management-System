@@ -23,6 +23,7 @@ function InterviewerDashboard() {
 
   const token = localStorage.getItem("token");
 
+  // Fetch Assigned Interviews
   const fetchInterviews = async () => {
     try {
       const response = await axios.get(`${API}/interviews/my-interviews`, {
@@ -43,6 +44,7 @@ function InterviewerDashboard() {
     fetchInterviews();
   }, []);
 
+  // Handle Feedback Form Changes
   const handleFeedbackChange = (id, field, value) => {
     setFeedbackData((prev) => ({
       ...prev,
@@ -53,11 +55,20 @@ function InterviewerDashboard() {
     }));
   };
 
+  // Submit Interview Feedback
   const submitFeedback = async (id) => {
     const data = feedbackData[id];
 
-    if (!data?.rating || !data?.feedback?.trim()) {
-      toast.warning("Please provide rating and feedback");
+    if (
+      !data?.rating ||
+      !data?.feedback?.trim() ||
+      !data?.recommendation ||
+      !data?.technicalKnowledge ||
+      !data?.problemSolving ||
+      !data?.communication ||
+      !data?.roleFit
+    ) {
+      toast.warning("Please complete all feedback fields");
       return;
     }
 
@@ -68,6 +79,13 @@ function InterviewerDashboard() {
           status: "Completed",
           rating: Number(data.rating),
           feedback: data.feedback,
+          recommendation: data.recommendation,
+          ratings: {
+            technicalKnowledge: Number(data.technicalKnowledge),
+            problemSolving: Number(data.problemSolving),
+            communication: Number(data.communication),
+            roleFit: Number(data.roleFit),
+          },
         },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -76,6 +94,12 @@ function InterviewerDashboard() {
 
       toast.success("Feedback submitted successfully!");
       fetchInterviews();
+
+      setFeedbackData((prev) => {
+        const updated = { ...prev };
+        delete updated[id];
+        return updated;
+      });
     } catch (error) {
       toast.error(
         error.response?.data?.message || "Failed to submit feedback"
@@ -83,14 +107,24 @@ function InterviewerDashboard() {
     }
   };
 
+  // Logout
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     navigate("/");
   };
 
+  // Reusable Rating Options
+  const renderRatingOptions = () =>
+    [1, 2, 3, 4, 5].map((rating) => (
+      <option key={rating} value={rating}>
+        {rating} / 5
+      </option>
+    ));
+
   return (
     <div className="interviewer-layout">
+      {/* Sidebar */}
       <aside className="interviewer-sidebar">
         <h2 className="interviewer-logo">
           Hire<span>Flow</span>
@@ -101,13 +135,13 @@ function InterviewerDashboard() {
           Dashboard
         </div>
 
-       <div
-  className="interviewer-menu"
-  onClick={() => navigate("/my-interviews")}
->
-  <CalendarDays size={19} />
-  My Interviews
-</div>
+        <div
+          className="interviewer-menu"
+          onClick={() => navigate("/my-interviews")}
+        >
+          <CalendarDays size={19} />
+          My Interviews
+        </div>
 
         <div className="interviewer-logout" onClick={handleLogout}>
           <LogOut size={19} />
@@ -115,6 +149,7 @@ function InterviewerDashboard() {
         </div>
       </aside>
 
+      {/* Main Dashboard */}
       <main className="interviewer-main">
         <header className="interviewer-header">
           <div>
@@ -125,6 +160,7 @@ function InterviewerDashboard() {
           <UserCircle size={35} color="#7654e8" />
         </header>
 
+        {/* Statistics */}
         <div className="interviewer-stats">
           <div className="interviewer-stat-card">
             <p>Total Interviews</p>
@@ -146,9 +182,9 @@ function InterviewerDashboard() {
           </div>
         </div>
 
+        {/* Interview List */}
         <section className="interviewer-section">
           <h2>My Interviews</h2>
-
           {loading ? (
             <p>Loading interviews...</p>
           ) : interviews.length === 0 ? (
@@ -175,6 +211,7 @@ function InterviewerDashboard() {
                     </div>
 
                     <h3>{candidate?.name || "Candidate"}</h3>
+
                     <p className="interview-job">
                       <BriefcaseBusiness size={16} />
                       {job?.title || "Job Position"}
@@ -184,7 +221,9 @@ function InterviewerDashboard() {
                       <p>
                         <strong>Date:</strong>{" "}
                         {interview.scheduledDate
-                          ? new Date(interview.scheduledDate).toLocaleDateString()
+                          ? new Date(
+                              interview.scheduledDate
+                            ).toLocaleDateString()
                           : "Not available"}
                       </p>
 
@@ -194,14 +233,17 @@ function InterviewerDashboard() {
                       </p>
 
                       <p>
-                        <strong>Duration:</strong> {interview.duration || 30} min
+                        <strong>Duration:</strong>{" "}
+                        {interview.duration || 30} min
                       </p>
 
                       <p>
-                        <strong>Type:</strong> {interview.interviewType || "Online"}
+                        <strong>Type:</strong>{" "}
+                        {interview.interviewType || "Online"}
                       </p>
                     </div>
 
+                    {/* Meeting Link */}
                     {interview.meetingLink && (
                       <a
                         href={interview.meetingLink}
@@ -213,12 +255,80 @@ function InterviewerDashboard() {
                       </a>
                     )}
 
+                    {/* Feedback Form */}
                     {interview.status !== "Completed" &&
                       interview.status !== "Cancelled" && (
                         <div className="feedback-form">
                           <h4>Submit Interview Feedback</h4>
 
-                          <label>Rating</label>
+                          <label>Technical Knowledge</label>
+                          <select
+                            value={
+                              feedbackData[interview._id]
+                                ?.technicalKnowledge || ""
+                            }
+                            onChange={(e) =>
+                              handleFeedbackChange(
+                                interview._id,
+                                "technicalKnowledge",
+                                e.target.value
+                              )
+                            }
+                          >
+                            <option value="">Select Rating</option>
+                            {renderRatingOptions()}
+                          </select>
+
+                          <label>Problem Solving</label>
+                          <select
+                            value={
+                              feedbackData[interview._id]?.problemSolving || ""
+                            }
+                            onChange={(e) =>
+                              handleFeedbackChange(
+                                interview._id,
+                                "problemSolving",
+                                e.target.value
+                              )
+                            }
+                          >
+                            <option value="">Select Rating</option>
+                            {renderRatingOptions()}
+                          </select>
+
+                          <label>Communication</label>
+                          <select
+                            value={
+                              feedbackData[interview._id]?.communication || ""
+                            }
+                            onChange={(e) =>
+                              handleFeedbackChange(
+                                interview._id,
+                                "communication",
+                                e.target.value
+                              )
+                            }
+                          >
+                            <option value="">Select Rating</option>
+                            {renderRatingOptions()}
+                          </select>
+
+                          <label>Role Fit</label>
+                          <select
+                            value={feedbackData[interview._id]?.roleFit || ""}
+                            onChange={(e) =>
+                              handleFeedbackChange(
+                                interview._id,
+                                "roleFit",
+                                e.target.value
+                              )
+                            }
+                          >
+                            <option value="">Select Rating</option>
+                            {renderRatingOptions()}
+                          </select>
+
+                          <label>Overall Rating</label>
                           <select
                             value={feedbackData[interview._id]?.rating || ""}
                             onChange={(e) =>
@@ -237,7 +347,26 @@ function InterviewerDashboard() {
                             ))}
                           </select>
 
-                          <label>Feedback</label>
+                          <label>Recommendation</label>
+                          <select
+                            value={
+                              feedbackData[interview._id]?.recommendation || ""
+                            }
+                            onChange={(e) =>
+                              handleFeedbackChange(
+                                interview._id,
+                                "recommendation",
+                                e.target.value
+                              )
+                            }
+                          >
+                            <option value="">Select Recommendation</option>
+                            <option value="Proceed">Proceed</option>
+                            <option value="Hold">Hold</option>
+                            <option value="Reject">Reject</option>
+                          </select>
+
+                          <label>Written Feedback</label>
                           <textarea
                             placeholder="Write candidate feedback..."
                             value={
@@ -261,10 +390,56 @@ function InterviewerDashboard() {
                         </div>
                       )}
 
+                    {/* Submitted Feedback */}
                     {interview.status === "Completed" && (
                       <div className="submitted-feedback">
-                        <strong>Rating:</strong> {interview.rating || "N/A"} / 5
-                        <p>{interview.feedback || "No feedback available."}</p>
+                        <h4>Submitted Feedback</h4>
+
+                        <p>
+                          <strong>Overall Rating:</strong>{" "}
+                          {interview.rating || "N/A"} / 5
+                        </p>
+
+                        <p>
+                          <strong>Technical Knowledge:</strong>{" "}
+                          {interview.ratings?.technicalKnowledge || "N/A"} / 5
+                        </p>
+
+                        <p>
+                          <strong>Problem Solving:</strong>{" "}
+                          {interview.ratings?.problemSolving || "N/A"} / 5
+                        </p>
+
+                        <p>
+                          <strong>Communication:</strong>{" "}
+                          {interview.ratings?.communication || "N/A"} / 5
+                        </p>
+
+                        <p>
+                          <strong>Role Fit:</strong>{" "}
+                          {interview.ratings?.roleFit || "N/A"} / 5
+                        </p>
+
+                        <p>
+                          <strong>Recommendation:</strong>{" "}
+                          {interview.recommendation || "N/A"}
+                        </p>
+
+                        <p>
+                          <strong>Feedback:</strong>{" "}
+                          {interview.feedback || "No feedback available."}
+                        </p>
+
+                        {interview.feedbackHistory?.length > 0 && (
+                          <p>
+                            <strong>Last Submitted:</strong>{" "}
+                            {new Date(
+                              interview.feedbackHistory[
+                                interview.feedbackHistory.length - 1
+                              ].submittedAt
+                            ).toLocaleString()}
+                          </p>
+                        )}
                       </div>
                     )}
                   </div>

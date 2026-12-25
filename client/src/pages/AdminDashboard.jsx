@@ -6,7 +6,9 @@ import {
     FileText,
     CalendarCheck,
     LogOut,
-    UserCog
+    UserCog,
+    CheckCircle,
+    Clock
 } from "lucide-react";
 
 import {
@@ -32,7 +34,10 @@ function AdminDashboard() {
         totalInterviewers: 0,
         totalJobs: 0,
         totalApplications: 0,
-        totalInterviews: 0
+        totalInterviews: 0,
+        totalAssessments: 0,
+        passedAssessments: 0,
+        failedAssessments: 0
     });
 
     const [loading, setLoading] = useState(true);
@@ -76,7 +81,10 @@ function AdminDashboard() {
                     totalInterviewers: data.stats.totalInterviewers,
                     totalJobs: data.stats.totalJobs,
                     totalApplications: data.stats.totalApplications,
-                    totalInterviews: data.stats.totalInterviews
+                    totalInterviews: data.stats.totalInterviews,
+                    totalAssessments: data.stats.totalAssessments || 0,
+                    passedAssessments: data.stats.passedAssessments || 0,
+                    failedAssessments: data.stats.failedAssessments || 0
                 });
 
             } catch (err) {
@@ -156,6 +164,21 @@ function AdminDashboard() {
             title: "Total Interviews",
             value: stats.totalInterviews,
             icon: CalendarCheck
+        },
+        {
+            title: "Total Assessments",
+            value: stats.totalAssessments,
+            icon: FileText
+        },
+        {
+            title: "Passed Assessments",
+            value: stats.passedAssessments,
+            icon: CheckCircle
+        },
+        {
+            title: "Failed Assessments",
+            value: stats.failedAssessments,
+            icon: Clock
         }
     ];
 
@@ -202,6 +225,14 @@ function AdminDashboard() {
                 >
                     <UserCog size={18} />
                     Manage Users
+                </button>
+
+                <button
+                    className="manage-users-btn"
+                    onClick={() => navigate("/admin/assessments")}
+                >
+                    <FileText size={18} />
+                    Manage Assessments
                 </button>
             </div>
 

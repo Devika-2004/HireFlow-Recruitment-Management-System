@@ -1,0 +1,369 @@
+.onboarding-welcome {
+  background: linear-gradient(135deg, #5145cd, #8875f5);
+  color: white;
+}
+
+.onboarding-section {
+  margin-top: 30px;
+}
+
+.onboarding-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.onboarding-card {
+  background: #fff;
+  border: 1px solid #e8e8f0;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.onboarding-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.onboarding-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.onboarding-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #f0edff;
+  color: #6554d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onboarding-card h3 {
+  color: #25243a;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.onboarding-email {
+  color: #77768a;
+  font-size: 14px;
+  margin-bottom: 18px;
+  word-break: break-word;
+}
+
+.onboarding-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f1f1f5;
+  color: #666;
+}
+
+.onboarding-status.in-progress {
+  background: #fff3d9;
+  color: #a66b00;
+}
+
+.onboarding-status.completed {
+  background: #dcfce7;
+  color: #16834a;
+}
+
+.onboarding-status.not-started {
+  background: #eeeaff;
+  color: #6554d9;
+}
+
+.onboarding-info {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.onboarding-info p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #55546a;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.onboarding-info svg {
+  color: #7564df;
+  flex-shrink: 0;
+}
+
+.start-onboarding-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #6554d9;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.start-onboarding-btn:hover {
+  background: #5040c0;
+}
+
+.start-onboarding-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.onboarding-existing {
+  background: #f5f3ff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 18px;
+}
+
+.onboarding-existing p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #55546a;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.onboarding-existing svg {
+  color: #6554d9;
+}
+
+@media (max-width: 600px) {
+  .onboarding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-card {
+    padding: 18px;
+  }
+}
+/* Document Verification Section */
+
+.onboarding-verification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.onboarding-verification-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.verification-candidate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.verification-candidate-header h3 {
+  margin: 0 0 7px;
+  color: #1f2937;
+}
+
+.verification-candidate-header p {
+  margin: 5px 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.verification-document-list {
+  margin-top: 18px;
+}
+
+.verification-document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  margin-bottom: 12px;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.verification-document-details {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.verification-document-details h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #374151;
+  font-size: 15px;
+}
+
+.document-status {
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.document-status.pending {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.document-status.submitted {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.document-status.verified {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.document-status.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.verification-view-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: #4f46e5;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.verification-view-link:hover {
+  text-decoration: underline;
+}
+
+.verification-not-submitted {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9ca3af;
+  font-size: 13px;
+  margin: 0;
+}
+
+.verification-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.verification-actions button,
+.reset-document-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verify-document-btn {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.reject-document-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.reset-document-btn {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.verification-actions button:hover,
+.reset-document-btn:hover {
+  opacity: 0.8;
+}
+
+.verification-actions button:disabled,
+.reset-document-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.verification-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.verified-result,
+.rejected-result {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.verified-result {
+  color: #15803d;
+}
+
+.rejected-result {
+  color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .onboarding-verification-card {
+    padding: 17px;
+  }
+
+  .verification-document-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .verification-actions {
+    width: 100%;
+  }
+
+  .verification-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .verification-candidate-header {
+    flex-direction: column;
+  }
+}

@@ -16,3 +16,12 @@ dist-ssr/
 .vscode/
 .idea/
 .DS_Store
+
+# Uploaded files
+server/uploads/
+
+# Build files
+client/dist/
+
+# Temporary files
+*.tmp

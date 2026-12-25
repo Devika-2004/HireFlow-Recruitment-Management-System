@@ -3,9 +3,14 @@ const express = require("express");
 const {
     applyForJob,
     getMyApplications,
-     getAllApplications,
-     updateApplicationStatus
+    getAllApplications,
+    updateApplicationStatus
 } = require("../controllers/applicationController");
+
+const {
+    viewCandidateResume,
+    downloadCandidateResume
+} = require("../controllers/resumeController");
 
 const { protect, authorize } = require("../middleware/authMiddleware");
 
@@ -26,6 +31,23 @@ router.get(
     authorize("candidate"),
     getMyApplications
 );
+
+// View Candidate Resume (Admin and Recruiter)
+router.get(
+    "/:applicationId/resume/view",
+    protect,
+    authorize("admin", "recruiter"),
+    viewCandidateResume
+);
+
+// Download Candidate Resume (Admin and Recruiter)
+router.get(
+    "/:applicationId/resume/download",
+    protect,
+    authorize("admin", "recruiter"),
+    downloadCandidateResume
+);
+
 // Get All Applications (Admin and Recruiter)
 router.get(
     "/",
@@ -33,6 +55,7 @@ router.get(
     authorize("admin", "recruiter"),
     getAllApplications
 );
+
 // Update Application Status (Admin and Recruiter)
 router.put(
     "/:id/status",

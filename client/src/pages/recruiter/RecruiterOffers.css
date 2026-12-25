@@ -1,0 +1,139 @@
+.offer-form-section {
+  margin-bottom: 25px;
+}
+
+.offer-form-section .recruiter-job-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.offer-form-section label {
+  font-weight: 600;
+  color: #333;
+  margin-top: 8px;
+}
+
+.offer-form-section input,
+.offer-form-section select,
+.offer-form-section textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5d9e2;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.offer-form-section input:focus,
+.offer-form-section select:focus,
+.offer-form-section textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.offer-form-section textarea {
+  resize: vertical;
+}
+
+.offer-form-section button[type="submit"] {
+  padding: 12px 20px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.offer-form-section button[type="submit"]:hover {
+  background: #3730a3;
+}
+
+.offer-form-section button[type="submit"]:disabled {
+  background: #a5a5a5;
+  cursor: not-allowed;
+}
+
+.offer-helper-text {
+  color: #d97706;
+  font-size: 13px;
+  margin: 0;
+}
+
+.offer-card {
+  position: relative;
+}
+
+.offer-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.offer-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.offer-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.offer-status.accepted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.offer-status.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.offer-status.withdrawn {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.offer-notes {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 7px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.offer-response-date {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .offer-form-section {
+    padding: 15px;
+  }
+
+  .offer-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .offer-card-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

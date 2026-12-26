@@ -347,85 +347,113 @@ frontend.
 
 ## Screenshots
 
-Add screenshots to the matching folders under `screenshots/`. Keep the
-filenames below so the images appear in this README.
+The following screenshots demonstrate the different modules and role-based dashboards of HireFlow.
 
 ### Admin
 
-  Page                    Screenshot
-  ----------------------- --------------------------------------------
-  Admin Dashboard         `screenshots/admin/admin-dashboard.png`
-  Job Management          `screenshots/admin/admin-jobs.png`
-  Applications            `screenshots/admin/admin-applications.png`
-  Interview Management    `screenshots/admin/admin-interviews.png`
-  Assessment Management   `screenshots/admin/admin-assessments.png`
-  User Management         `screenshots/admin/admin-user.png`
+**Admin Dashboard**
 
+![Admin Dashboard](screenshots/admin/admin-dashboard.png)
 
-```{=html}
-<!-- Add screenshots using: ![Admin Dashboard](screenshots/admin/admin-dashboard.png) -->
-```
+**Job Management**
+
+![Job Management](screenshots/admin/admin-jobs.png)
+
+**Applications**
+
+![Applications](screenshots/admin/admin-applications.png)
+
+**Interview Management**
+
+![Interview Management](screenshots/admin/admin-interviews.png)
+
+**Assessment Management**
+
+![Assessment Management](screenshots/admin/admin-assessments.png)
+
+**User Management**
+
+![User Management](screenshots/admin/admin-user.png)
+
+---
+
 ### Recruiter
 
-  ----------------------------------------------------------------------------------------
-  Page                                Screenshot
-  ----------------------------------- ----------------------------------------------------
-  Recruiter Dashboard                 `screenshots/recruiter/recruiter-dashboard.png`
+**Recruiter Dashboard**
 
-  Jobs                                `screenshots/recruiter/recruiter-jobs.png`
+![Recruiter Dashboard](screenshots/recruiter/recruiter-dashboard.png)
 
-  Applications                        `screenshots/recruiter/recruiter-applications.png`
+**Job Management**
 
-  Interviews                          `screenshots/recruiter/recruiter-interviews.png`
+![Recruiter Jobs](screenshots/recruiter/recruiter-jobs.png)
 
-  Offers                              `screenshots/recruiter/recruiter-offers.png`
+**Applications**
 
-  Onboarding                          `screenshots/recruiter/recruiter-onboarding.png`
-  ----------------------------------------------------------------------------------------
+![Recruiter Applications](screenshots/recruiter/recruiter-applications.png)
 
-```{=html}
-<!-- Add screenshots using: ![Recruiter Dashboard](screenshots/recruiter/recruiter-dashboard.png) -->
-```
+**Interviews**
+
+![Recruiter Interviews](screenshots/recruiter/recruiter-interviews.png)
+
+**Offers**
+
+![Recruiter Offers](screenshots/recruiter/recruiter-offers.png)
+
+**Onboarding**
+
+![Recruiter Onboarding](screenshots/recruiter/recruiter-onboarding.png)
+
+---
+
 ### Candidate
 
-  ----------------------------------------------------------------------------------------
-  Page                                Screenshot
-  ----------------------------------- ----------------------------------------------------
-  Candidate Dashboard                 `screenshots/candidate/candidate-dashboard.png`
+**Candidate Dashboard**
 
-  Candidate Profile                   `screenshots/candidate/candidate-profile.png`
+![Candidate Dashboard](screenshots/candidate/candidate-dashboard.png)
 
-  Job Listings                        `screenshots/candidate/candidate-jobs.png`
+**Candidate Profile**
 
-  Applications                        `screenshots/candidate/candidate-applications.png`
+![Candidate Profile](screenshots/candidate/candidate-profile.png)
 
-  Interviews                          `screenshots/candidate/candidate-interviews.png`
+**Job Listings**
 
-  Assessment                          `screenshots/candidate/candidate-assessment.png`
+![Candidate Jobs](screenshots/candidate/candidate-jobs.png)
 
-  Offers                              `screenshots/candidate/candidate-offers.png`
+**Applications**
 
-  Pre-Onboarding                      `screenshots/candidate/candidate-onboarding.png`
-  ----------------------------------------------------------------------------------------
+![Candidate Applications](screenshots/candidate/candidate-applications.png)
 
-```{=html}
-<!-- Add screenshots using: ![Candidate Dashboard](screenshots/candidate/candidate-dashboard.png) -->
-```
+**Interviews**
+
+![Candidate Interviews](screenshots/candidate/candidate-interviews.png)
+
+**Assessment**
+
+![Candidate Assessment](screenshots/candidate/candidate-assessment.png)
+
+**Offers**
+
+![Candidate Offers](screenshots/candidate/candidate-offers.png)
+
+**Pre-Onboarding**
+
+![Candidate Onboarding](screenshots/candidate/candidate-onboarding.png)
+
+---
+
 ### Interviewer
 
-  ------------------------------------------------------------------------------------------
-  Page                                Screenshot
-  ----------------------------------- ------------------------------------------------------
-  Interviewer Dashboard               `screenshots/interviewer/interviewer-dashboard.png`
+**Interviewer Dashboard**
 
-  My Interviews                       `screenshots/interviewer/interviewer-interviews.png`
+![Interviewer Dashboard](screenshots/interviewer/interviewer-dashboard.png)
 
-  Interview Feedback                  `screenshots/interviewer/interviewer-feedback.png`
-  ------------------------------------------------------------------------------------------
+**My Interviews**
 
-```{=html}
-<!-- Add screenshots using: ![Interviewer Dashboard](screenshots/interviewer/interviewer-dashboard.png) -->
-```
+![Interviewer Interviews](screenshots/interviewer/interviewer-interviews.png)
+
+**Interview Feedback**
+
+![Interviewer Feedback](screenshots/interviewer/interviewer-feedback.png)
 
 ------------------------------------------------------------------------
 

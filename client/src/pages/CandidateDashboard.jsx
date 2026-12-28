@@ -89,9 +89,11 @@ function CandidateDashboard() {
     (app) => app.status === "Shortlisted"
   ).length;
 
-  const pendingApplications = applications.filter(
-    (app) => app.status === "Pending"
-  ).length;
+ const pendingApplications = applications.filter(
+  (app) =>
+    ["Submitted", "Screening", "Aptitude", "Technical Interview", "HR Interview"]
+      .includes(app.status)
+).length;
 
   // Logout
   const handleLogout = () => {

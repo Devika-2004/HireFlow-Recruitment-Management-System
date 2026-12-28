@@ -11,11 +11,16 @@ function AdminApplications() {
     const [selectedStatuses, setSelectedStatuses] = useState({});
 
     const statuses = [
-        "Applied",
-        "Shortlisted",
-        "Rejected",
-        "Hired"
-    ];
+    "Submitted",
+    "Screening",
+    "Shortlisted",
+    "Aptitude",
+    "Technical Interview",
+    "HR Interview",
+    "Selected",
+    "Rejected",
+    "Withdrawn"
+];
 
     const fetchApplications = async () => {
         try {

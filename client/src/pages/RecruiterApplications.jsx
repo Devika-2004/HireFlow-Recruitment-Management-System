@@ -384,11 +384,16 @@ const RecruiterApplications = () => {
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
                   >
-                    <option value="all">All Statuses</option>
-                    <option value="Applied">Applied</option>
-                    <option value="Shortlisted">Shortlisted</option>
-                    <option value="Rejected">Rejected</option>
-                    <option value="Hired">Hired</option>
+<option value="all">All Statuses</option>
+<option value="Submitted">Submitted</option>
+<option value="Screening">Screening</option>
+<option value="Shortlisted">Shortlisted</option>
+<option value="Aptitude">Aptitude</option>
+<option value="Technical Interview">Technical Interview</option>
+<option value="HR Interview">HR Interview</option>
+<option value="Selected">Selected</option>
+<option value="Rejected">Rejected</option>
+<option value="Withdrawn">Withdrawn</option>
                   </select>
                 </div>
 
@@ -689,12 +694,16 @@ const RecruiterApplications = () => {
                                     )
                                   }
                                 >
-                                  <option value="Applied">Applied</option>
-                                  <option value="Shortlisted">
-                                    Shortlisted
-                                  </option>
-                                  <option value="Rejected">Rejected</option>
-                                  <option value="Hired">Hired</option>
+                                 <option value="all">All Statuses</option>
+<option value="Submitted">Submitted</option>
+<option value="Screening">Screening</option>
+<option value="Shortlisted">Shortlisted</option>
+<option value="Aptitude">Aptitude</option>
+<option value="Technical Interview">Technical Interview</option>
+<option value="HR Interview">HR Interview</option>
+<option value="Selected">Selected</option>
+<option value="Rejected">Rejected</option>
+<option value="Withdrawn">Withdrawn</option>
                                 </select>
 
                                 <button

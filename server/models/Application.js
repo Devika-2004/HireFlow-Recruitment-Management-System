@@ -21,28 +21,49 @@ const applicationSchema = new mongoose.Schema(
         },
 
         status: {
-            type: String,
-            enum: ["Applied", "Shortlisted", "Rejected", "Hired"],
-            default: "Applied"
-        },
+    type: String,
+    enum: [
+        "Submitted",
+        "Screening",
+        "Shortlisted",
+        "Aptitude",
+        "Technical Interview",
+        "HR Interview",
+        "Selected",
+        "Rejected",
+        "Withdrawn"
+    ],
+    default: "Submitted"
+},
 
-        statusHistory: [
-            {
-                status: {
-                    type: String,
-                    enum: ["Applied", "Shortlisted", "Rejected", "Hired"],
-                    required: true
-                },
-                changedBy: {
-                    type: mongoose.Schema.Types.ObjectId,
-                    ref: "User"
-                },
-                changedAt: {
-                    type: Date,
-                    default: Date.now
-                }
-            }
-        ]
+statusHistory: [
+    {
+        status: {
+            type: String,
+            enum: [
+                "Applied",
+                "Submitted",
+                "Screening",
+                "Shortlisted",
+                "Aptitude",
+                "Technical Interview",
+                "HR Interview",
+                "Selected",
+                "Rejected",
+                "Withdrawn"
+            ],
+            required: true
+        },
+        changedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User"
+        },
+        changedAt: {
+            type: Date,
+            default: Date.now
+        }
+    }
+]
     },
     {
         timestamps: true

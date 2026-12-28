@@ -28,10 +28,10 @@ const applyForJob = async (req, res) => {
             job: jobId,
             candidate: req.user.id,
             coverLetter,
-            status: "Applied",
-            statusHistory: [
-                {
-                    status: "Applied",
+           status: "Submitted",
+statusHistory: [
+    {
+        status: "Submitted",
                     changedBy: req.user.id,
                     changedAt: new Date()
                 }
@@ -205,12 +205,17 @@ const updateApplicationStatus = async (req, res) => {
     try {
         const { status } = req.body;
 
-        const allowedStatuses = [
-            "Applied",
-            "Shortlisted",
-            "Rejected",
-            "Hired"
-        ];
+       const allowedStatuses = [
+    "Submitted",
+    "Screening",
+    "Shortlisted",
+    "Aptitude",
+    "Technical Interview",
+    "HR Interview",
+    "Selected",
+    "Rejected",
+    "Withdrawn"
+];
 
         if (!allowedStatuses.includes(status)) {
             return res.status(400).json({
@@ -252,13 +257,21 @@ const updateApplicationStatus = async (req, res) => {
 
         // Validate Application Status Transitions
 const allowedTransitions = {
-    Applied: ["Shortlisted", "Rejected"],
-    Shortlisted: ["Hired", "Rejected"],
-    Hired: [],
-    Rejected: []
+    Submitted: ["Screening", "Withdrawn"],
+    Screening: ["Shortlisted", "Rejected", "Withdrawn"],
+    Shortlisted: ["Aptitude", "Rejected", "Withdrawn"],
+    Aptitude: ["Technical Interview", "Rejected", "Withdrawn"],
+    "Technical Interview": ["HR Interview", "Rejected", "Withdrawn"],
+    "HR Interview": ["Selected", "Rejected", "Withdrawn"],
+    Selected: [],
+    Rejected: [],
+    Withdrawn: []
 };
 
-if (!allowedTransitions[previousStatus].includes(status)) {
+if (
+    !allowedTransitions[previousStatus] ||
+    !allowedTransitions[previousStatus].includes(status)
+) {
     return res.status(400).json({
         success: false,
         message: `Cannot change application status from ${previousStatus} to ${status}`

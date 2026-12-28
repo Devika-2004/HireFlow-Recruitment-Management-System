@@ -6,7 +6,8 @@ import {
   Routes,
   Route,
   useNavigate,
-  Navigate
+  Navigate,
+  Link
 } from "react-router-dom";
 
 import BrowseJobs from "./pages/BrowseJobs";
@@ -50,6 +51,23 @@ import CandidateAssessmentTest from "./pages/CandidateAssessmentTest";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
+// ================= PROTECTED ROUTE =================
+
+function ProtectedRoute({ allowedRoles, children }) {
+  const token = localStorage.getItem("token");
+  const user = JSON.parse(localStorage.getItem("user") || "null");
+
+  if (!token || !user) {
+    return <Navigate to="/" replace />;
+  }
+
+  if (!allowedRoles.includes(user.role)) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+// ================= LOGIN PAGE =================
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -165,7 +183,6 @@ function LoginPage() {
 
         </div>
 
-
         <div className="login-right">
 
           <div className="login-form">
@@ -211,7 +228,6 @@ function LoginPage() {
 
               </div>
 
-
               <label>Email Address</label>
 
               <div className="input-box">
@@ -225,7 +241,6 @@ function LoginPage() {
                   required
                 />
               </div>
-
 
               <label>Password</label>
 
@@ -252,7 +267,6 @@ function LoginPage() {
                 </button>
               </div>
 
-
               <div className="form-options">
 
                 <label className="remember">
@@ -264,7 +278,6 @@ function LoginPage() {
 
               </div>
 
-
               <button
                 type="submit"
                 className="login-button"
@@ -275,9 +288,9 @@ function LoginPage() {
 
             </form>
 
-
             <p className="register-text">
-              Don't have an account? <a href="#">Create account</a>
+              Don't have an account?{" "}
+              <Link to="/register">Create account</Link>
             </p>
 
           </div>
@@ -290,105 +303,358 @@ function LoginPage() {
 }
 
 
+// ================= REGISTER PAGE =================
+
+function RegisterPage() {
+  const navigate = useNavigate();
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+
+    if (password !== confirmPassword) {
+      toast.error("Passwords do not match!");
+      return;
+    }
+
+    if (password.length < 8) {
+      toast.error("Password must be at least 8 characters");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      await axios.post(
+        "http://localhost:5000/api/auth/register",
+        {
+          name,
+          email,
+          password
+        }
+      );
+
+      toast.success("Account created successfully!");
+
+      setTimeout(() => {
+        navigate("/");
+      }, 1500);
+
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || "Registration failed"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="login-page">
+      <ToastContainer position="top-right" />
+
+      <div className="login-container">
+
+        <div className="login-left">
+
+          <div className="brand">
+            <div className="brand-icon">
+              <BriefcaseBusiness size={25} />
+            </div>
+            <span>HireFlow</span>
+          </div>
+
+          <div className="welcome-content">
+
+            <span className="welcome-tag">
+              JOIN HIRE FLOW
+            </span>
+
+            <h1>
+              Start your career.<br />
+              Find your opportunity.
+            </h1>
+
+            <p>
+              Create your candidate account and explore
+              exciting career opportunities.
+            </p>
+
+          </div>
+
+          <p className="left-footer">
+            © 2026 HireFlow. All rights reserved.
+          </p>
+
+        </div>
+
+        <div className="login-right">
+
+          <div className="login-form">
+
+            <div className="mobile-brand">
+              <BriefcaseBusiness size={25} />
+              HireFlow
+            </div>
+
+            <span className="form-tag">
+              CREATE ACCOUNT
+            </span>
+
+            <h2>Join HireFlow</h2>
+
+            <p className="form-description">
+              Enter your details to create your candidate account.
+            </p>
+
+            <form onSubmit={handleRegister}>
+
+              <label>Full Name</label>
+
+              <div className="input-box">
+                <Users size={19} />
+
+                <input
+                  type="text"
+                  placeholder="Enter your full name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+
+              <label>Email Address</label>
+
+              <div className="input-box">
+                <Mail size={19} />
+
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <label>Password</label>
+
+              <div className="input-box">
+                <Lock size={19} />
+
+                <input
+                  type="password"
+                  placeholder="Minimum 8 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  minLength={8}
+                  required
+                />
+              </div>
+
+              <label>Confirm Password</label>
+
+              <div className="input-box">
+                <Lock size={19} />
+
+                <input
+                  type="password"
+                  placeholder="Confirm your password"
+                  value={confirmPassword}
+                  onChange={(e) =>
+                    setConfirmPassword(e.target.value)
+                  }
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="login-button"
+                disabled={loading}
+              >
+                {loading ? "Creating Account..." : "Create Account"}
+              </button>
+
+            </form>
+
+            <p className="register-text">
+              Already have an account?{" "}
+              <Link to="/">Sign In</Link>
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+
+// ================= MAIN APP =================
+
 function App() {
   return (
     <BrowserRouter>
-
       <Routes>
-
+        {/* Public Routes */}
         <Route path="/" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
 
         {/* Candidate Routes */}
-
         <Route
           path="/candidate-dashboard"
-          element={<CandidateDashboard />}
+          element={
+            <ProtectedRoute allowedRoles={["candidate"]}>
+              <CandidateDashboard />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/browse-jobs"
-          element={<BrowseJobs />}
+          element={
+            <ProtectedRoute allowedRoles={["candidate"]}>
+              <BrowseJobs />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/my-applications"
-          element={<MyApplications />}
+          element={
+            <ProtectedRoute allowedRoles={["candidate"]}>
+              <MyApplications />
+            </ProtectedRoute>
+          }
         />
+
         <Route
-    path="/candidate-interviews"
-    element={<CandidateInterviews />}
-/>
+          path="/candidate-interviews"
+          element={
+            <ProtectedRoute allowedRoles={["candidate"]}>
+              <CandidateInterviews />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/candidate-profile"
-          element={<CandidateProfile />}
+          element={
+            <ProtectedRoute allowedRoles={["candidate"]}>
+              <CandidateProfile />
+            </ProtectedRoute>
+          }
         />
-
-        {/* Candidate Offers - Independent Route */}
 
         <Route
           path="/candidate-offers"
-          element={<CandidateOffers />}
+          element={
+            <ProtectedRoute allowedRoles={["candidate"]}>
+              <CandidateOffers />
+            </ProtectedRoute>
+          }
         />
-
-        {/* Candidate Pre-Onboarding - Independent Route */}
 
         <Route
           path="/candidate-onboarding"
-          element={<CandidatePreOnboarding />}
+          element={
+            <ProtectedRoute allowedRoles={["candidate"]}>
+              <CandidatePreOnboarding />
+            </ProtectedRoute>
+          }
         />
-
-        {/* Candidate Assessment */}
 
         <Route
           path="/candidate-assessment/:id"
-          element={<CandidateAssessmentTest />}
+          element={
+            <ProtectedRoute allowedRoles={["candidate"]}>
+              <CandidateAssessmentTest />
+            </ProtectedRoute>
+          }
         />
 
-
         {/* Recruiter Routes */}
-
         <Route
           path="/recruiter-dashboard"
-          element={<RecruiterDashboard />}
+          element={
+            <ProtectedRoute allowedRoles={["recruiter"]}>
+              <RecruiterDashboard />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/recruiter-applications"
-          element={<RecruiterApplications />}
+          element={
+            <ProtectedRoute allowedRoles={["recruiter"]}>
+              <RecruiterApplications />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/recruiter-interviews"
-          element={<RecruiterInterviews />}
+          element={
+            <ProtectedRoute allowedRoles={["recruiter"]}>
+              <RecruiterInterviews />
+            </ProtectedRoute>
+          }
         />
 
-
-        {/* Interviewer Routes */}
+        <Route
+          path="/recruiter-offers"
+          element={
+            <ProtectedRoute allowedRoles={["recruiter"]}>
+              <RecruiterOffers />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
+          path="/recruiter-onboarding"
+          element={
+            <ProtectedRoute allowedRoles={["recruiter"]}>
+              <RecruiterOnboarding />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Interviewer Routes */}
+        <Route
           path="/interviewer-dashboard"
-          element={<InterviewerDashboard />}
+          element={
+            <ProtectedRoute allowedRoles={["interviewer"]}>
+              <InterviewerDashboard />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/my-interviews"
-          element={<MyInterviews />}
+          element={
+            <ProtectedRoute allowedRoles={["interviewer"]}>
+              <MyInterviews />
+            </ProtectedRoute>
+          }
         />
-         <Route
-  path="/recruiter-offers"
-  element={<RecruiterOffers />}
-/>
-
-<Route
-  path="/recruiter-onboarding"
-  element={<RecruiterOnboarding />}
-/>
 
         {/* Admin Routes */}
-
-        <Route path="/admin" element={<AdminLayout />}>
-
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route
             index
             element={<Navigate to="dashboard" replace />}
@@ -418,6 +684,7 @@ function App() {
             path="interviews"
             element={<AdminInterviews />}
           />
+
           <Route
             path="activity"
             element={<RecentActivity />}
@@ -447,11 +714,8 @@ function App() {
             path="candidate-onboarding"
             element={<CandidatePreOnboarding />}
           />
-
         </Route>
-
       </Routes>
-
     </BrowserRouter>
   );
 }

@@ -16,6 +16,10 @@ function BrowseJobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [department, setDepartment] = useState("");
+  const [location, setLocation] = useState("");
+  const [employmentType, setEmploymentType] = useState("");
+  const [experience, setExperience] = useState("");
   const [error, setError] = useState("");
   const [applyingJob, setApplyingJob] = useState(null);
   const [appliedJobs, setAppliedJobs] = useState([]);
@@ -52,7 +56,9 @@ function BrowseJobs() {
 
       setApplyingJob(jobId);
 
-      await axios.post(`http://localhost:5000/api/applications/${jobId}/apply`, {
+      await axios.post(
+        `http://localhost:5000/api/applications/${jobId}/apply`,
+        {
           job: jobId,
           coverLetter: ""
         },
@@ -77,11 +83,44 @@ function BrowseJobs() {
     }
   };
 
-  const filteredJobs = jobs.filter((job) =>
-    `${job.title} ${job.department} ${job.location}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+  const departments = [...new Set(jobs.map((job) => job.department).filter(Boolean))];
+  const locations = [...new Set(jobs.map((job) => job.location).filter(Boolean))];
+  const experiences = [...new Set(jobs.map((job) => job.experience).filter(Boolean))];
+
+  const filteredJobs = jobs.filter((job) => {
+    const matchesSearch =
+      `${job.title} ${job.department} ${job.location}`
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+    const matchesDepartment =
+      !department || job.department === department;
+
+    const matchesLocation =
+      !location || job.location === location;
+
+    const matchesEmploymentType =
+      !employmentType || job.employmentType === employmentType;
+
+    const matchesExperience =
+      !experience || job.experience === experience;
+
+    return (
+      matchesSearch &&
+      matchesDepartment &&
+      matchesLocation &&
+      matchesEmploymentType &&
+      matchesExperience
+    );
+  });
+
+  const resetFilters = () => {
+    setSearch("");
+    setDepartment("");
+    setLocation("");
+    setEmploymentType("");
+    setExperience("");
+  };
 
   return (
     <div style={{ padding: "35px" }}>
@@ -91,6 +130,7 @@ function BrowseJobs() {
 
       <p>Discover opportunities that match your skills.</p>
 
+      {/* Search */}
       <div style={{
         display: "flex",
         alignItems: "center",
@@ -115,6 +155,59 @@ function BrowseJobs() {
           }}
         />
       </div>
+
+      {/* Filters */}
+      <div style={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "12px",
+        marginBottom: "25px"
+      }}>
+
+        <select value={department} onChange={(e) => setDepartment(e.target.value)}>
+          <option value="">All Departments</option>
+          {departments.map((item) => (
+            <option key={item} value={item}>{item}</option>
+          ))}
+        </select>
+
+        <select value={location} onChange={(e) => setLocation(e.target.value)}>
+          <option value="">All Locations</option>
+          {locations.map((item) => (
+            <option key={item} value={item}>{item}</option>
+          ))}
+        </select>
+
+        <select value={employmentType} onChange={(e) => setEmploymentType(e.target.value)}>
+          <option value="">All Employment Types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Internship">Internship</option>
+          <option value="Contract">Contract</option>
+        </select>
+
+        <select value={experience} onChange={(e) => setExperience(e.target.value)}>
+          <option value="">All Experience Levels</option>
+          {experiences.map((item) => (
+            <option key={item} value={item}>{item}</option>
+          ))}
+        </select>
+
+        <button
+          onClick={resetFilters}
+          style={{
+            padding: "8px 15px",
+            border: "none",
+            borderRadius: "6px",
+            background: "#e9e9e9",
+            cursor: "pointer"
+          }}
+        >
+          Clear Filters
+        </button>
+      </div>
+
+      <p>Showing {filteredJobs.length} jobs</p>
 
       {loading ? (
         <p>

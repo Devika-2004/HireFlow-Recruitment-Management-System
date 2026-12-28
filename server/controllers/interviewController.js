@@ -3,6 +3,72 @@ const Application = require("../models/Application");
 const User = require("../models/User");
 const createNotification = require("../utils/notificationHelper");
 
+
+// Convert time into minutes
+const convertTimeToMinutes = (time) => {
+    const match = time.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+
+    if (!match) return null;
+
+    let hours = Number(match[1]);
+    const minutes = Number(match[2]);
+    const period = match[3]?.toUpperCase();
+
+    if (minutes > 59) return null;
+
+    if (period) {
+        if (hours < 1 || hours > 12) return null;
+
+        if (period === "AM" && hours === 12) hours = 0;
+        if (period === "PM" && hours !== 12) hours += 12;
+    } else if (hours > 23) {
+        return null;
+    }
+
+    return hours * 60 + minutes;
+};
+
+// Check interviewer schedule conflict
+const hasScheduleConflict = async (
+    interviewerId,
+    scheduledDate,
+    scheduledTime,
+    duration,
+    excludeInterviewId = null
+) => {
+    const newStart = convertTimeToMinutes(scheduledTime);
+
+    if (newStart === null) return { invalidTime: true };
+
+    const newEnd = newStart + Number(duration);
+    const dateKey = new Date(scheduledDate).toISOString().slice(0, 10);
+
+    const existingInterviews = await Interview.find({
+        interviewer: interviewerId,
+        status: "Scheduled",
+        ...(excludeInterviewId && {
+            _id: { $ne: excludeInterviewId }
+        })
+    });
+
+    const conflict = existingInterviews.find((existing) => {
+        const existingDate = new Date(existing.scheduledDate)
+            .toISOString()
+            .slice(0, 10);
+
+        if (existingDate !== dateKey) return false;
+
+        const existingStart = convertTimeToMinutes(existing.scheduledTime);
+
+        if (existingStart === null) return false;
+
+        const existingEnd = existingStart + (existing.duration || 30);
+
+        return newStart < existingEnd && newEnd > existingStart;
+    });
+
+    return { conflict };
+};
 // Schedule Interview
 const scheduleInterview = async (req, res) => {
     try {
@@ -100,6 +166,35 @@ const scheduleInterview = async (req, res) => {
                 message: "Valid interviewer not found"
             });
         }
+        // Validate interview duration
+if (!Number.isFinite(Number(duration)) || Number(duration) <= 0) {
+    return res.status(400).json({
+        success: false,
+        message: "Interview duration must be greater than zero"
+    });
+}
+
+// Check interviewer schedule conflict
+const scheduleCheck = await hasScheduleConflict(
+    interviewerId,
+    scheduledDate,
+    scheduledTime,
+    Number(duration)
+);
+
+if (scheduleCheck.invalidTime) {
+    return res.status(400).json({
+        success: false,
+        message: "Invalid interview time format"
+    });
+}
+
+if (scheduleCheck.conflict) {
+    return res.status(409).json({
+        success: false,
+        message: "Interviewer already has another interview scheduled during this time"
+    });
+}
 
         // Create interview
         const interview = await Interview.create({
@@ -370,7 +465,42 @@ const updateInterview = async (req, res) => {
         interview.meetingLink = newType === "Online"
             ? newMeetingLink
             : "";
+         
 
+        // Validate updated duration
+const newDuration = duration !== undefined
+    ? Number(duration)
+    : interview.duration;
+
+if (!Number.isFinite(newDuration) || newDuration <= 0) {
+    return res.status(400).json({
+        success: false,
+        message: "Interview duration must be greater than zero"
+    });
+}
+
+// Check schedule conflict while updating
+const scheduleCheck = await hasScheduleConflict(
+    interview.interviewer,
+    newDate,
+    scheduledTime || interview.scheduledTime,
+    newDuration,
+    interview._id
+);
+
+if (scheduleCheck.invalidTime) {
+    return res.status(400).json({
+        success: false,
+        message: "Invalid interview time format"
+    });
+}
+
+if (scheduleCheck.conflict) {
+    return res.status(409).json({
+        success: false,
+        message: "Interviewer already has another interview scheduled during this time"
+    });
+}
         await interview.save();
 
         // Notify Candidate about interview update

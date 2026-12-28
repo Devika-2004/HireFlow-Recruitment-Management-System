@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { FileText, RefreshCw } from "lucide-react";
+import { FileText, RefreshCw, Download } from "lucide-react";
 import { toast } from "react-toastify";
 import "./AdminApplications.css";
 
@@ -11,16 +11,16 @@ function AdminApplications() {
     const [selectedStatuses, setSelectedStatuses] = useState({});
 
     const statuses = [
-    "Submitted",
-    "Screening",
-    "Shortlisted",
-    "Aptitude",
-    "Technical Interview",
-    "HR Interview",
-    "Selected",
-    "Rejected",
-    "Withdrawn"
-];
+        "Submitted",
+        "Screening",
+        "Shortlisted",
+        "Aptitude",
+        "Technical Interview",
+        "HR Interview",
+        "Selected",
+        "Rejected",
+        "Withdrawn"
+    ];
 
     const fetchApplications = async () => {
         try {
@@ -92,6 +92,67 @@ function AdminApplications() {
         }
     };
 
+    const exportCSV = () => {
+        if (applications.length === 0) {
+            toast.warning("No applications available to export");
+            return;
+        }
+
+        const headers = [
+            "Candidate Name",
+            "Candidate Email",
+            "Job Title",
+            "Department",
+            "Location",
+            "Applied Date",
+            "Status"
+        ];
+
+        const rows = applications.map((app) => [
+            app.candidate?.name || "N/A",
+            app.candidate?.email || "N/A",
+            app.job?.title || "N/A",
+            app.job?.department || "N/A",
+            app.job?.location || "N/A",
+            app.createdAt
+                ? new Date(app.createdAt).toLocaleDateString("en-IN")
+                : "N/A",
+            app.status || "N/A"
+        ]);
+
+        const csvContent = [
+            headers,
+            ...rows
+        ]
+            .map((row) =>
+                row
+                    .map((value) =>
+                        `"${String(value).replace(/"/g, '""')}"`
+                    )
+                    .join(",")
+            )
+            .join("\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csvContent],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "Applications_Report.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(url);
+
+        toast.success("Applications exported successfully!");
+    };
+
     if (loading) {
         return <h3>Loading applications...</h3>;
     }
@@ -109,6 +170,16 @@ function AdminApplications() {
                     <FileText size={20} />
                     Total Applications: {applications.length}
                 </div>
+            </div>
+
+            <div className="admin-applications-actions">
+                <button
+                    className="admin-application-export"
+                    onClick={exportCSV}
+                >
+                    <Download size={17} />
+                    Export CSV
+                </button>
             </div>
 
             <div className="admin-applications-table-container">

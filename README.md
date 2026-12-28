@@ -104,55 +104,70 @@ evaluation details. - Record a hiring recommendation.
 
 ### Authentication and Authorization
 
--   User registration and login.
--   Password hashing.
--   JWT-based authentication.
--   Protected routes and role-based access control.
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Frontend protected routes based on user roles.
+- Backend API authorization using role-based middleware.
+- Restricted access for Admin, Recruiter, Candidate, and Interviewer modules.
 
 ### Job Management
 
--   Recruitment job management.
--   Job information such as title, department, location, employment
-    type, salary, skills, and experience level.
--   Job status tracking.
+- Recruitment job management.
+- Job information such as title, department, location, employment type, salary, skills, and experience level.
+- Job status tracking.
+- Job search and filtering based on relevant criteria.
 
 ### Application Management
 
--   Candidate job applications.
--   Application tracking.
--   Recruiter-side application review and status management.
--   Resume upload and access.
+- Candidate job applications.
+- Application tracking and status management.
+- Application status history and timeline.
+- Recruiter-side application review.
+- Resume upload and access.
+- CSV export for application reports.
 
 ### Interview Management
 
--   Interview scheduling and assignment.
--   Candidate and interviewer interview views.
--   Interview details such as date, time, duration, type, and meeting
-    link.
--   Interview feedback, ratings, and recommendations.
+- Interview scheduling and assignment.
+- Candidate and interviewer interview views.
+- Interview details such as date, time, duration, type, and meeting link.
+- Interview scheduling conflict validation.
+- Interview feedback, ratings, and recommendations.
+- Candidate access to completed interview feedback.
 
 ### Assessment Management
 
--   Assessment management.
--   Candidate assessment test interface.
--   Timed assessment support.
--   Score calculation and pass/fail result.
+- Assessment creation and management.
+- Candidate assessment test interface.
+- Timed assessment support.
+- Automatic score calculation.
+- Pass/Fail result based on configured passing marks.
+- Assessment result tracking.
 
 ### Notifications
 
--   In-app notification functionality for relevant recruitment updates.
+- In-app notifications for relevant recruitment updates.
 
 ### Offer Management
 
--   Recruiter-side offer management.
--   Candidate offer viewing and response.
+- Recruiter-side offer creation and management.
+- Candidate offer viewing.
+- Offer acceptance and rejection workflow.
+- Offer response status tracking.
 
 ### Pre-Onboarding
 
--   Candidate document submission.
--   Recruiter-side onboarding review.
--   Document verification status tracking.
+- Candidate document submission.
+- Recruiter-side onboarding review.
+- Document verification status tracking.
 
+### Responsive Design
+
+- Responsive dashboards for different user roles.
+- Mobile-friendly cards and layouts.
+- Responsive dashboard sections and charts.
+- Layout adjustments for mobile, tablet, and desktop screens.
 ------------------------------------------------------------------------
 
 ## Technology Stack
@@ -375,6 +390,10 @@ The following screenshots demonstrate the different modules and role-based dashb
 
 ![User Management](screenshots/admin/admin-user.png)
 
+**Mobile Responsive Dashboard**
+
+![Admin Mobile Dashboard](screenshots/admin/admin-mobile-dashboard.png)
+
 ---
 
 ### Recruiter
@@ -439,6 +458,13 @@ The following screenshots demonstrate the different modules and role-based dashb
 
 ![Candidate Onboarding](screenshots/candidate/candidate-onboarding.png)
 
+**Assessment Pass Result**
+
+![Assessment Pass](screenshots/candidate/assessment-pass.png)
+
+**Offer Accepted**
+
+![Offer Accepted](screenshots/candidate/offer-accepted.png)
 ---
 
 ### Interviewer
@@ -459,30 +485,32 @@ The following screenshots demonstrate the different modules and role-based dashb
 
 ## Security
 
-The project includes security-related mechanisms such as:
+HireFlow implements authentication and authorization mechanisms to protect application data and restrict access based on user roles.
 
--   Password hashing with bcrypt.
--   JWT-based authentication.
--   Protected backend routes.
--   Role-based authorization.
--   Environment variables for sensitive configuration.
--   File upload handling through backend middleware.
+Security features include:
 
-Use secure environment values and appropriate database network access
-settings when deploying the application.
+- Password hashing using bcrypt.
+- JWT-based user authentication.
+- Protected frontend routes.
+- Backend API route protection using authentication middleware.
+- Role-based authorization for Admin, Recruiter, Candidate, and Interviewer.
+- User account status validation.
+- Environment variables for sensitive configuration.
+- Backend file upload handling.
+
+Users can access only the modules and resources permitted by their assigned roles.
 
 ## Future Enhancements
 
-The following areas can be added or strengthened in future iterations, depending on the final project scope and testing: advanced analytics and CSV reporting, comprehensive audit logs, advanced filtering and pagination, automated test coverage, and production deployment.
+The following features can be considered for future development:
 
-
-Possible future improvements include:
-
--   Email notifications for recruitment events.
--   Advanced recruitment analytics and reports.
--   More configurable assessment question sets.
--   Enhanced search and filtering.
--   Production deployment with monitoring and automated testing.
+- Email notifications for recruitment events.
+- Advanced recruitment analytics and visual reports.
+- Advanced search, filtering, and pagination.
+- Automated testing and improved test coverage.
+- Production deployment with monitoring.
+- Enhanced assessment configuration and question management.
+- Improved audit logs for recruitment activities.
 
 ## Author
 

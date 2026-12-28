@@ -6,6 +6,7 @@ import {
   CalendarDays,
   ArrowLeft,
   FileText,
+  Clock,
 } from "lucide-react";
 import "./MyApplications.css";
 
@@ -96,6 +97,7 @@ function MyApplications() {
 
               <div className="application-details">
                 <h3>{application.job?.title || "Job Title"}</h3>
+
                 <p>
                   {application.job?.company || "Company not specified"}
                 </p>
@@ -104,6 +106,33 @@ function MyApplications() {
                   <CalendarDays size={15} />
                   Applied on{" "}
                   {new Date(application.createdAt).toLocaleDateString("en-IN")}
+                </div>
+
+                {/* Application Status Timeline */}
+                <div className="status-timeline">
+                  <h4>
+                    <Clock size={17} /> Application Progress
+                  </h4>
+
+                  {application.statusHistory?.length > 0 ? (
+                    application.statusHistory.map((history, index) => (
+                      <div className="timeline-item" key={history._id || index}>
+                        <div className="timeline-dot"></div>
+
+                        <div className="timeline-content">
+                          <strong>{history.status}</strong>
+
+                          <p>
+                            {new Date(history.changedAt).toLocaleString(
+                              "en-IN"
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <p>No status history available.</p>
+                  )}
                 </div>
               </div>
 

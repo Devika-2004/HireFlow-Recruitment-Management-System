@@ -37,7 +37,7 @@ function CandidateInterviews() {
     return (
         <div className="candidate-interviews-page">
             <h2>My Interviews</h2>
-            <p>View your scheduled interviews and details.</p>
+            <p>View your scheduled interviews and feedback.</p>
 
             {interviews.length === 0 ? (
                 <div className="alert alert-info">
@@ -48,6 +48,7 @@ function CandidateInterviews() {
                     {interviews.map((interview) => (
                         <div className="interview-card" key={interview._id}>
                             <div className="card-content">
+
                                 <h5>
                                     {interview.application?.job?.title}
                                 </h5>
@@ -79,7 +80,8 @@ function CandidateInterviews() {
                                 </p>
 
                                 {interview.interviewType === "Online" &&
-                                    interview.meetingLink && (
+                                    interview.meetingLink &&
+                                    interview.status === "Scheduled" && (
                                         <a
                                             href={interview.meetingLink}
                                             target="_blank"
@@ -89,6 +91,54 @@ function CandidateInterviews() {
                                             Join Meeting
                                         </a>
                                     )}
+
+                                {/* Interview Feedback */}
+
+                                {interview.status === "Completed" && (
+                                    <div className="interview-feedback">
+
+                                        <hr />
+
+                                        <h5>Interview Feedback</h5>
+
+                                        <p>
+                                            <strong>Overall Rating:</strong>{" "}
+                                            {interview.rating}/5 ⭐
+                                        </p>
+
+                                        <p>
+                                            <strong>Technical Knowledge:</strong>{" "}
+                                            {interview.ratings?.technicalKnowledge}/5
+                                        </p>
+
+                                        <p>
+                                            <strong>Problem Solving:</strong>{" "}
+                                            {interview.ratings?.problemSolving}/5
+                                        </p>
+
+                                        <p>
+                                            <strong>Communication:</strong>{" "}
+                                            {interview.ratings?.communication}/5
+                                        </p>
+
+                                        <p>
+                                            <strong>Role Fit:</strong>{" "}
+                                            {interview.ratings?.roleFit}/5
+                                        </p>
+
+                                        <p>
+                                            <strong>Recommendation:</strong>{" "}
+                                            {interview.recommendation}
+                                        </p>
+
+                                        <p>
+                                            <strong>Feedback:</strong>{" "}
+                                            {interview.feedback}
+                                        </p>
+
+                                    </div>
+                                )}
+
                             </div>
                         </div>
                     ))}
